@@ -39,6 +39,10 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     # rest framework
     'rest_framework',
+    'patients',
+    'doctors',
+    'bookings',
+    
 ]
 
 MIDDLEWARE = [
