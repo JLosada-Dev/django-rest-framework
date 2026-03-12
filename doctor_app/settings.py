@@ -127,3 +127,15 @@ STATIC_URL = "static/"
 REST_FRAMEWORK = {
     "DEFAULT_SCHEMA_CLASS": "drf_spectacular.openapi.AutoSchema",
 }
+
+# drf-spectacular — OpenAPI schema configuration
+SPECTACULAR_SETTINGS = {
+    "TITLE": "Doctor App API",
+    "DESCRIPTION": (
+        "REST API for managing a medical clinic. "
+        "Covers patients, insurance policies, medical records, "
+        "doctors, departments, availabilities, appointments and clinical notes."
+    ),
+    "VERSION": "1.0.0",
+    "SERVE_INCLUDE_SCHEMA": False,
+}
