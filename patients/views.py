@@ -1,48 +1,47 @@
 from rest_framework import status
-from rest_framework.decorators import api_view
 from rest_framework.response import Response
+from rest_framework.views import APIView
+from rest_framework.generics import (
+    ListAPIView,
+    CreateAPIView,
+    RetrieveUpdateDestroyAPIView,
+)
 
-from .models import Patient
-from .serializers import PatientSerializer
-
-# GET /api/v1/patients/ - List all patients
-# POST /api/v1/patients/ - Create a new patient
-# GET /api/v1/patients/<id>/ - Retrieve a specific patient
-# PUT /api/v1/patients/<id>/ - Update a specific patient
-# DELETE /api/v1/patients/<id>/ - Delete a specific patient
-
-
-@api_view(["GET", "POST"])
-def list_patients(request):
-    if request.method == "GET":
-        patients = Patient.objects.all()
-        serializer = PatientSerializer(patients, many=True)
-        return Response(serializer.data)
-
-    if request.method == "POST":
-        serializer = PatientSerializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
+from .models import Patient, Insurance, MedicalRecord
+from .serializers import PatientSerializer, InsuranceSerializer, MedicalRecordSerializer
 
 
-@api_view(["GET", "PUT", "DELETE"])
-def detail_patient(request, id):
-    try:
-        patient = Patient.objects.get(id=id)
-    except Patient.DoesNotExist:
-        return Response(status=status.HTTP_404_NOT_FOUND)
+class ListPatientsView(ListAPIView, CreateAPIView):
+    allowed_methods = ["GET", "POST"]
+    serializer_class = PatientSerializer
+    queryset = Patient.objects.all()
 
-    if request.method == "GET":
-        serializer = PatientSerializer(patient)
-        return Response(serializer.data, status=status.HTTP_200_OK)
 
-    if request.method == "PUT":
-        serializer = PatientSerializer(patient, data=request.data)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
-        return Response(serializer.data, status=status.HTTP_201_CREATED)
+class DetailPatientView(RetrieveUpdateDestroyAPIView):
+    allowed_methods = ["GET", "PUT", "DELETE"]
+    serializer_class = PatientSerializer
+    queryset = Patient.objects.all()
 
-    if request.method == "DELETE":
-        patient.delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
+
+class ListInsurancesView(ListAPIView, CreateAPIView):
+    allowed_methods = ["GET", "POST"]
+    serializer_class = InsuranceSerializer
+    queryset = Insurance.objects.all()
+
+
+class DetailInsuranceView(RetrieveUpdateDestroyAPIView):
+    allowed_methods = ["GET", "PUT", "DELETE"]
+    serializer_class = InsuranceSerializer
+    queryset = Insurance.objects.all()
+
+
+class ListMedicalRecordsView(ListAPIView, CreateAPIView):
+    allowed_methods = ["GET", "POST"]
+    serializer_class = MedicalRecordSerializer
+    queryset = MedicalRecord.objects.all()
+
+
+class DetailMedicalRecordView(RetrieveUpdateDestroyAPIView):
+    allowed_methods = ["GET", "PUT", "DELETE"]
+    serializer_class = MedicalRecordSerializer
+    queryset = MedicalRecord.objects.all()
