@@ -10,9 +10,14 @@ from .views import (
     DetailMedicalNoteView,
 )
 
+from rest_framework.routers import DefaultRouter
+from .viewsets import DoctorViewSet
+
+router = DefaultRouter()
+router.register("doctors", DoctorViewSet, basename="doctor")
+
+
 urlpatterns = [
-    path("doctors/", ListDoctorsView.as_view(), name="list_doctors"),
-    path("doctors/<int:pk>/", DetailDoctorView.as_view(), name="detail_doctor"),
     path("departments/", ListDepartmentsView.as_view(), name="list_departments"),
     path(
         "departments/<int:pk>/",
@@ -35,4 +40,4 @@ urlpatterns = [
         DetailMedicalNoteView.as_view(),
         name="detail_doctor_note",
     ),
-]
+] + router.urls
