@@ -17,6 +17,8 @@
 
 from drf_spectacular.utils import extend_schema_view, extend_schema
 from rest_framework.viewsets import ModelViewSet
+from rest_framework.decorators import action
+from rest_framework.response import Response
 
 from .models import Patient, Insurance, MedicalRecord
 from .serializers import (
@@ -37,6 +39,13 @@ from .serializers import (
 class PatientViewSet(ModelViewSet):
     serializer_class = PatientSerializer
     queryset = Patient.objects.all()
+
+    @action (["GET"], detail=True, url_path="medical-records")
+    def get_medical_records(self, request, pk=None):
+        patient = self.get_object()
+        medical_records = patient.medical_records.all()
+        serializer = MedicalRecordSerializer(medical_records, many=True)
+        return Response(serializer.data)
 
 
 @extend_schema_view(
