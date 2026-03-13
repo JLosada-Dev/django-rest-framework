@@ -9,6 +9,7 @@ class Doctor(models.Model):
     email = models.EmailField()
     address = models.TextField()
     biography = models.TextField()
+    is_on_vacation = models.BooleanField(default=False)
 
 
 class Department(models.Model):
@@ -18,7 +19,7 @@ class Department(models.Model):
 
 class DoctorAvailability(models.Model):
     doctor = models.ForeignKey(
-        Doctor, related_name='availabilities', on_delete=models.CASCADE
+        Doctor, related_name="availabilities", on_delete=models.CASCADE
     )
     start_date = models.DateField()
     end_date = models.DateField()
@@ -28,7 +29,7 @@ class DoctorAvailability(models.Model):
 
 class MedicalNote(models.Model):
     doctor = models.ForeignKey(
-        Doctor, related_name='medical_notes', on_delete=models.CASCADE
+        Doctor, related_name="medical_notes", on_delete=models.CASCADE
     )
     note = models.TextField()
     date = models.DateField()
